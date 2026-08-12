@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#12051f">
+
+<title>Untuk Babah | 18 Ogos</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+}
+
+body{
+  overflow:hidden;
+  font-family:Georgia,"Times New Roman",serif;
+  color:white;
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      #642b91 0%,
+      #24103f 35%,
+      #0b0615 75%
+    );
+}
+
+/* ================= PARTICLES ================= */
+
+#particles{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.particle{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#ead0ff;
+  box-shadow:0 0 12px #c77dff;
+  animation:float 7s linear infinite;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(110vh) scale(.2);
+    opacity:0;
+  }
+
+  15%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-10vh) scale(1.5);
+    opacity:0;
+  }
+}
+
+/* ================= AURORA ================= */
+
+.aurora{
+  position:fixed;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:.18;
+  pointer-events:none;
+}
+
+.a1{
+  background:#a832ff;
+  left:-200px;
+  top:-150px;
+  animation:aurora1 9s infinite alternate;
+}
+
+.a2{
+  background:#6c4cff;
+  right:-220px;
+  bottom:-180px;
+  animation:aurora2 11s infinite alternate;
+}
+
+@keyframes aurora1{
+  to{
+    transform:translate(180px,120px);
+  }
+}
+
+@keyframes aurora2{
+  to{
+    transform:translate(-150px,-120px);
+  }
+}
+
+/* ================= OPENING ================= */
+
+#opening{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:#08030f;
+  transition:1.5s ease;
+}
+
+.open-small{
+  color:#b99bd1;
+  letter-spacing:5px;
+  font-size:12px;
+  opacity:0;
+  animation:openingText 2s forwards;
+}
+
+.open-big{
+  margin-top:15px;
+  color:#fff;
+  font-size:clamp(35px,10vw,65px);
+  letter-spacing:8px;
+  text-shadow:
+    0 0 15px #b96cff,
+    0 0 40px #8b35c9;
+  opacity:0;
+  animation:openingText 2s 1s forwards;
+}
+
+.open-line{
+  width:0;
+  height:1px;
+  margin-top:25px;
+  background:#d8a8ff;
+  box-shadow:0 0 15px #d8a8ff;
+  animation:lineOpen 2s 1.5s forwards;
+}
+
+@keyframes openingText{
+  to{
+    opacity:1;
+  }
+}
+
+@keyframes lineOpen{
+  to{
+    width:180px;
+  }
+}
+
+/* ================= CARD ================= */
+
+.card{
+  position:absolute;
+  z-index:10;
+  width:92%;
+  max-width:520px;
+  max-height:92vh;
+  overflow:auto;
+
+  left:50%;
+  top:50%;
+
+  transform:
+    translate(-50%,-50%)
+    scale(.85);
+
+  padding:34px 25px;
+  text-align:center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(55,20,80,.78),
+      rgba(11,5,22,.84)
+    );
+
+  border:1px solid rgba(211,157,255,.45);
+  border-radius:32px;
+
+  box-shadow:
+    0 0 80px rgba(161,72,255,.22),
+    inset 0 0 40px rgba(255,255,255,.025);
+
+  backdrop-filter:blur(20px);
+
+  opacity:0;
+
+  animation:
+    cardIn 1.8s 2.7s forwards;
+}
+
+.card::-webkit-scrollbar{
+  display:none;
+}
+
+@keyframes cardIn{
+  to{
+    opacity:1;
+    transform:
+      translate(-50%,-50%)
+      scale(1);
+  }
+}
+
+/* ================= CARD BORDER ================= */
+
+.card:before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:32px;
+  padding:1px;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent,
+      #d79aff,
+      transparent,
+      #8e4bff,
+      transparent
+    );
+
+  background-size:300% 300%;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+
+  animation:
+    borderMove 5s linear infinite;
+}
+
+@keyframes borderMove{
+  to{
+    background-position:300% 0;
+  }
+}
+
+/* ================= TEXT ================= */
+
+.date{
+  color:#d9a7ff;
+  letter-spacing:7px;
+  font-size:13px;
+  text-shadow:0 0 15px #9d55dc;
+}
+
+h1{
+  margin-top:5px;
+  font-size:clamp(48px,14vw,78px);
+  letter-spacing:6px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #fff,
+      #d6a2ff,
+      #fff,
+      #b86cff
+    );
+
+  background-size:250%;
+
+  -webkit-background-clip:text;
+  color:transparent;
+
+  animation:
+    textShine 4s linear infinite;
+}
+
+@keyframes textShine{
+  to{
+    background-position:250%;
+  }
+}
+
+.subtitle{
+  margin-top:2px;
+  color:#d9c8e8;
+  font-size:18px;
+  letter-spacing:2px;
+}
+
+/* ================= ORNAMENT ================= */
+
+.ornament{
+  margin:17px auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  color:#d7a0ff;
+}
+
+.ornament:before,
+.ornament:after{
+  content:"";
+  width:60px;
+  height:1px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #c987ff
+    );
+}
+
+/* ================= CAKE ================= */
+
+.cake{
+  position:relative;
+  width:94px;
+  height:52px;
+  margin:32px auto 30px;
+
+  border-radius:8px 8px 14px 14px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #b878d1 0 25%,
+      #703d8b 25% 100%
+    );
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.5),
+    0 0 20px rgba(194,106,255,.18);
+}
+
+.cake:before{
+  content:"";
+  position:absolute;
+  width:94px;
+  height:17px;
+  top:-8px;
+  left:0;
+
+  border-radius:50%;
+
+  background:#f0d9ff;
+
+  box-shadow:
+    0 2px 0 #9d5ab9;
+}
+
+.cake:after{
+  content:"";
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+
+  background:#e7b4ff;
+
+  left:16px;
+  top:27px;
+
+  box-shadow:
+    19px 0 #fff,
+    38px 0 #e7b4ff,
+    57px 0 #fff;
+}
+
+.candle{
+  position:absolute;
+  width:7px;
+  height:23px;
+  top:-31px;
+  z-index:3;
+
+  border-radius:3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #fff,
+      #d9b3ff,
+      #fff
+    );
+}
+
+.c1{
+  left:22px;
+}
+
+.c2{
+  left:44px;
+}
+
+.c3{
+  left:66px;
+}
+
+.flame{
+  position:absolute;
+  width:8px;
+  height:13px;
+  left:0;
+  top:-14px;
+
+  background:#ffe28a;
+  border-radius:
+    50% 50% 50% 0;
+
+  transform:rotate(-45deg);
+
+  box-shadow:
+    0 0 8px #ffd66b,
+    0 0 18px #c47aff;
+
+  animation:
+    flame .6s infinite alternate;
+}
+
+@keyframes flame{
+  to{
+    transform:
+      rotate(-45deg)
+      scale(1.18);
+  }
+}
+
+/* ================= MESSAGE ================= */
+
+.message{
+  color:#eadff2;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.message b{
+  color:#d9a0ff;
+  text-shadow:0 0 10px #8f43c5;
+}
+
+.highlight{
+  margin-top:18px;
+  color:#fff;
+  font-size:18px;
+  line-height:1.6;
+  font-style:italic;
+}
+
+/* ================= MUSIC VISUALIZER ================= */
+
+.visualizer{
+  display:flex;
+  justify-content:center;
+  align-items:end;
+  gap:4px;
+  height:25px;
+  margin:20px 0;
+}
+
+.bar{
+  width:4px;
+  height:6px;
+  border-radius:5px;
+
+  background:#d79aff;
+
+  box-shadow:
+    0 0 10px #b85cff;
+
+  animation:
+    eq .55s infinite alternate;
+}
+
+.bar:nth-child(2){
+  animation-delay:.1s;
+}
+
+.bar:nth-child(3){
+  animation-delay:.2s;
+}
+
+.bar:nth-child(4){
+  animation-delay:.3s;
+}
+
+.bar:nth-child(5){
+  animation-delay:.4s;
+}
+
+.bar:nth-child(6){
+  animation-delay:.2s;
+}
+
+.bar:nth-child(7){
+  animation-delay:.1s;
+}
+
+@keyframes eq{
+  to{
+    height:25px;
+  }
+}
+
+/* ================= BUTTON ================= */
+
+button{
+  width:82%;
+  padding:14px;
+  margin:5px auto;
+
+  border-radius:30px;
+
+  border:1px solid #c889ff;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(161,73,218,.15),
+      rgba(105,54,190,.25)
+    );
+
+  color:#ead1ff;
+
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1px;
+
+  box-shadow:
+    0 0 15px rgba(168,79,255,.12);
+
+  transition:.3s;
+}
+
+button:active{
+  transform:scale(.94);
+
+  background:#c47bff;
+
+  color:#180722;
+
+  box-shadow:
+    0 0 30px #b85cff;
+}
+
+/* ================= SPECIAL ================= */
+
+#special{
+  margin-top:20px;
+  color:#dfb2ff;
+  font-size:16px;
+  line-height:1.7;
+
+  animation:
+    fadeIn 2s ease;
+}
+
+.hidden{
+  display:none;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(15px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= SIGNATURE ================= */
+
+.signature{
+  margin-top:22px;
+  color:#9684a5;
+  font-size:12px;
+  letter-spacing:2px;
+  line-height:1.7;
+}
+
+.signature span{
+  color:#d7a0ff;
+  font-size:15px;
+
+  text-shadow:
+    0 0 12px #a75de0;
+}
+
+/* ================= CONFETTI ================= */
+
+.confetti{
+  position:fixed;
+  top:-20px;
+
+  width:6px;
+  height:13px;
+
+  z-index:50;
+
+  animation:
+    fall 4s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:
+      translateY(110vh)
+      rotate(900deg);
+  }
+}
+
+/* ================= FIREWORK ================= */
+
+.firework{
+  position:fixed;
+
+  width:5px;
+  height:5px;
+
+  border-radius:50%;
+
+  z-index:40;
+
+  animation:
+    boom 1.3s ease-out forwards;
+}
+
+@keyframes boom{
+
+  0%{
+    transform:scale(.2);
+    opacity:1;
+  }
+
+  100%{
+
+    box-shadow:
+
+      0 -85px #d69aff,
+      60px -60px #fff,
+      85px 0 #a96aff,
+      60px 60px #d69aff,
+      0 85px #fff,
+      -60px 60px #a96aff,
+      -85px 0 #d69aff,
+      -60px -60px #fff;
+
+    transform:scale(1);
+
+    opacity:0;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-height:700px){
+
+  .card{
+    padding:22px 20px;
+  }
+
+  .cake{
+    margin:23px auto 22px;
+  }
+
+  .message{
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  .ornament{
+    margin:10px auto;
+  }
+}
+
+@media(max-width:380px){
+
+  .card{
+    width:94%;
+    padding:22px 17px;
+  }
+
+  h1{
+    font-size:48px;
+  }
+
+  button{
+    width:90%;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= BACKGROUND ================= -->
+
+<div id="particles"></div>
+
+<div class="aurora a1"></div>
+
+<div class="aurora a2"></div>
+
+
+<!-- ================= OPENING ================= -->
+
+<div id="opening">
+
+  <div class="open-small">
+    SEBUAH KARYA DARIPADA
+  </div>
+
+  <div class="open-big">
+    ANEEQ HENSEM
+  </div>
+
+  <div class="open-line"></div>
+
+</div>
+
+
+<!-- ================= MAIN CARD ================= -->
+
+<div class="card">
+
+
+  <div class="date">
+    18 OGOS
+  </div>
+
+
+  <h1>
+    BABAH
+  </h1>
+
+
+  <div class="subtitle">
+    Selamat Hari Jadi
+  </div>
+
+
+  <div class="ornament">
+    ✦
+  </div>
+
+
+  <!-- CAKE -->
+
+  <div class="cake">
+
+    <div class="candle c1">
+      <div class="flame"></div>
+    </div>
+
+    <div class="candle c2">
+      <div class="flame"></div>
+    </div>
+
+    <div class="candle c3">
+      <div class="flame"></div>
+    </div>
+
+  </div>
+
+
+  <!-- MESSAGE -->
+
+  <p class="message">
+
+    Selamat hari jadi buat Babah tersayang.
+
+    <br>
+
+    Terima kasih kerana sentiasa menjadi
+    seseorang yang kuat untuk keluarga.
+
+    <br><br>
+
+    Terima kasih atas segala pengorbanan,
+    kasih sayang, nasihat dan usaha Babah
+    yang tidak pernah putus.
+
+    <br><br>
+
+    Semoga Babah sentiasa diberikan
+    kesihatan, kebahagiaan, ketenangan,
+    rezeki yang luas dan umur yang panjang.
+
+    <br><br>
+
+    <b>
+      Semoga setiap impian Babah
+      menjadi kenyataan.
+    </b>
+
+  </p>
+
+
+  <div class="highlight">
+
+    "Terima kasih kerana menjadi
+    Babah yang terbaik."
+
+  </div>
+
+
+  <!-- VISUALIZER -->
+
+  <div class="visualizer">
+
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+
+  </div>
+
+
+  <button onclick="startSurprise()">
+    BUKA KEJUTAN
+  </button>
+
+
+  <button onclick="musicToggle()">
+    MAIN / HENTIKAN LAGU
+  </button>
+
+
+  <div id="special" class="hidden">
+
+    Babah mungkin tidak selalu dengar
+    semua yang ingin saya katakan.
+
+    <br><br>
+
+    Tetapi saya mahu Babah tahu bahawa
+    segala pengorbanan Babah sangat saya hargai.
+
+    <br><br>
+
+    Selamat Hari Jadi, Babah.
+
+  </div>
+
+
+  <div class="signature">
+
+    Dengan penuh kasih sayang,
+
+    <br>
+
+    <span>
+      FROM ANEEQ HENSEM
+    </span>
+
+  </div>
+
+
+</div>
+
+
+<script>
+
+
+/* ================= PARTICLES ================= */
+
+const particles =
+document.getElementById("particles");
+
+for(let i=0;i<90;i++){
+
+  const p =
+  document.createElement("div");
+
+  p.className="particle";
+
+  p.style.left =
+  Math.random()*100+"%";
+
+  p.style.animationDuration =
+  5+Math.random()*7+"s";
+
+  p.style.animationDelay =
+  Math.random()*7+"s";
+
+  particles.appendChild(p);
+}
+
+
+/* ================= OPENING ================= */
+
+setTimeout(()=>{
+
+  const opening =
+  document.getElementById("opening");
+
+  opening.style.opacity="0";
+
+  opening.style.pointerEvents="none";
+
+  setTimeout(()=>{
+
+    opening.remove();
+
+  },1600);
+
+},4300);
+
+
+/* ==================================================
+   HAPPY BIRTHDAY MUSIC
+   ================================================== */
+
+let audioContext=null;
+
+let musicPlaying=false;
+
+let musicTimer=null;
+
+
+/*
+  Happy Birthday melody.
+
+  Setiap nombor ialah frequency
+  untuk nota muzik.
+
+  0 = rehat.
+*/
+
+const notes={
+
+  C4:261.63,
+  D4:293.66,
+  E4:329.63,
+  F4:349.23,
+  G4:392.00,
+  A4:440.00,
+  B4:493.88,
+
+  C5:523.25,
+  D5:587.33,
+  E5:659.25,
+  F5:698.46,
+  G5:783.99
+
+};
+
+
+/*
+  Melodi Happy Birthday
+*/
+
+const birthday=[
+
+  "G4","G4","A4","G4",
+  "C5","B4",
+
+  "G4","G4","A4","G4",
+  "D5","C5",
+
+  "G4","G4","G5","E5",
+  "C5","B4","A4",
+
+  "F5","F5","E5","C5",
+  "D5","C5"
+
+];
+
+
+/* TEMPO */
+
+const beat=430;
+
+
+/* ================= CREATE AUDIO ================= */
+
+function createAudio(){
+
+  if(!audioContext){
+
+    audioContext =
+      new(
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+
+  }
+
+  if(
+    audioContext.state==="suspended"
+  ){
+
+    audioContext.resume();
+
+  }
+
+}
+
+
+/* ================= PLAY NOTE ================= */
+
+function playBirthdayNote(
+  frequency,
+  duration
+){
+
+  if(!frequency) return;
+
+  const now =
+    audioContext.currentTime;
+
+
+  /* MAIN PIANO-LIKE SOUND */
+
+  const osc =
+    audioContext.createOscillator();
+
+  const gain =
+    audioContext.createGain();
+
+
+  osc.type="sine";
+
+  osc.frequency.value =
+    frequency;
+
+
+  gain.gain.setValueAtTime(
+    0,
+    now
+  );
+
+
+  gain.gain.linearRampToValueAtTime(
+    .22,
+    now+.03
+  );
+
+
+  gain.gain.exponentialRampToValueAtTime(
+    .001,
+    now+duration
+  );
+
+
+  osc.connect(gain);
+
+  gain.connect(
+    audioContext.destination
+  );
+
+
+  osc.start(now);
+
+  osc.stop(
+    now+duration+.05
+  );
+
+
+  /* SOFT HARMONY */
+
+  const harmony =
+    audioContext.createOscillator();
+
+  const harmonyGain =
+    audioContext.createGain();
+
+
+  harmony.type="triangle";
+
+  harmony.frequency.value =
+    frequency/2;
+
+
+  harmonyGain.gain.setValueAtTime(
+    0,
+    now
+  );
+
+
+  harmonyGain.gain.linearRampToValueAtTime(
+    .055,
+    now+.04
+  );
+
+
+  harmonyGain.gain.exponentialRampToValueAtTime(
+    .001,
+    now+duration
+  );
+
+
+  harmony.connect(
+    harmonyGain
+  );
+
+  harmonyGain.connect(
+    audioContext.destination
+  );
+
+
+  harmony.start(now);
+
+  harmony.stop(
+    now+duration+.05
+  );
+
+}
+
+
+/* ================= MUSIC LOOP ================= */
+
+let noteIndex=0;
+
+
+function playBirthday(){
+
+  if(!musicPlaying) return;
+
+
+  const note =
+    birthday[noteIndex];
+
+
+  const frequency =
+    notes[note];
+
+
+  playBirthdayNote(
+    frequency,
+    .65
+  );
+
+
+  noteIndex++;
+
+
+  if(
+    noteIndex>=birthday.length
+  ){
+
+    noteIndex=0;
+
+  }
+
+
+  musicTimer =
+    setTimeout(
+      playBirthday,
+      beat
+    );
+
+}
+
+
+/* ================= START MUSIC ================= */
+
+function startMusic(){
+
+  createAudio();
+
+
+  if(musicPlaying)
+    return;
+
+
+  musicPlaying=true;
+
+  noteIndex=0;
+
+  playBirthday();
+
+}
+
+
+/* ================= STOP MUSIC ================= */
+
+function stopMusic(){
+
+  musicPlaying=false;
+
+  clearTimeout(
+    musicTimer
+  );
+
+}
+
+
+/* ================= MUSIC BUTTON ================= */
+
+function musicToggle(){
+
+  if(musicPlaying){
+
+    stopMusic();
+
+  }else{
+
+    startMusic();
+
+  }
+
+}
+
+
+/* ==================================================
+   SURPRISE
+   ================================================== */
+
+function startSurprise(){
+
+
+  /* SHOW MESSAGE */
+
+  document
+    .getElementById("special")
+    .classList
+    .remove("hidden");
+
+
+  /* START HAPPY BIRTHDAY */
+
+  startMusic();
+
+
+  /* ================= CONFETTI ================= */
+
+  for(let i=0;i<180;i++){
+
+    const c =
+      document.createElement("div");
+
+    c.className="confetti";
+
+
+    c.style.left =
+      Math.random()*100+"%";
+
+
+    c.style.background=[
+
+      "#d99aff",
+      "#ffffff",
+      "#a56aff",
+      "#e6c2ff",
+      "#8f52d1"
+
+    ][
+
+      Math.floor(
+        Math.random()*5
+      )
+
+    ];
+
+
+    c.style.animationDuration =
+      2+Math.random()*4+"s";
+
+
+    c.style.animationDelay =
+      Math.random()*1.5+"s";
+
+
+    document.body.appendChild(c);
+
+
+    setTimeout(()=>{
+
+      c.remove();
+
+    },7000);
+
+  }
+
+
+  /* ================= FIREWORKS ================= */
+
+  for(let i=0;i<18;i++){
+
+    setTimeout(()=>{
+
+      const f =
+        document.createElement("div");
+
+      f.className="firework";
+
+
+      f.style.left =
+        8+Math.random()*84+"%";
+
+
+      f.style.top =
+        8+Math.random()*65+"%";
+
+
+      document.body.appendChild(f);
+
+
+      setTimeout(()=>{
+
+        f.remove();
+
+      },1400);
+
+    },i*300);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
